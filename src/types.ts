@@ -6,6 +6,7 @@ export interface BoroughData {
   price_growth: number;
   climate_risk: string;
   property_count: number;
+  avg_price: number;
 }
 
 export interface ChartData {

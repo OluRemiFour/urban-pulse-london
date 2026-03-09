@@ -30,16 +30,11 @@ const getColor = (score: number) => {
   return '#ef4444'; // Red
 };
 
+import geoData from '../london_boroughs.json';
+
 export default function Map({ boroughs, onBoroughClick, selectedBorough }: MapProps) {
-  const [geoData, setGeoData] = useState<any>(null);
-
-  useEffect(() => {
-    fetch('https://raw.githubusercontent.com/martinjc/UK-GeoJSON/master/json/administrative/gb/london_boroughs.json')
-      .then(res => res.json())
-      .then(data => setGeoData(data));
-  }, []);
-
   const onEachFeature = (feature: any, layer: L.Layer) => {
+    // The downloaded GeoJSON uses 'name' and 'code' in properties
     const boroughName = feature.properties.name;
     const boroughData = boroughs.find(b => b.borough === boroughName);
 
@@ -79,8 +74,6 @@ export default function Map({ boroughs, onBoroughClick, selectedBorough }: MapPr
       fillOpacity: 0.6,
     };
   };
-
-  if (!geoData) return <div className="h-full w-full flex items-center justify-center bg-slate-100 rounded-xl">Loading Map...</div>;
 
   const tileUrl = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
 
